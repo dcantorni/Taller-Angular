@@ -1,0 +1,64 @@
+<header class="bg-info text-white py-3 px-4 d-flex align-items-center">
+  <img src="icono.jpeg" alt="TV icon" width="28" height="28" class="me-2">
+  <h1 class="h5 mb-0 fw-semibold">TV Series</h1>
+</header>
+
+<div class="container mt-4">
+  <div class="row">
+    <div class="col-md-7">
+      <table id="seriesTable" class="table table-hover align-middle">
+        <thead class="bg-white text-dark">
+          <tr>
+            <th scope="col">#</th>
+            <th scope="col">Name</th>
+            <th scope="col">Channel</th>
+            <th scope="col">Seasons</th>
+          </tr>
+        </thead>
+
+        <tbody id="seriesTableBody" class="table-secondary">
+          @for (serie of series; track serie.id) {
+            <tr>
+              <th scope="row">{{ serie.id }}</th>
+              <td>
+                <a href="#" class="serie-link text-decoration-none"
+                   (click)="showSerieDetail(serie)">
+                  {{ serie.name }}
+                </a>
+              </td>
+              <td>{{ serie.channel }}</td>
+              <td>{{ serie.seasons }}</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+
+      <p class="fw-semibold">
+        Seasons average: <span id="total-seasons" class="text-dark">
+          {{ getAverageSeasons() }}
+        </span>
+      </p>
+    </div>
+
+    <div class="col-md-5">
+      @if (selectedSerie) {
+        <div id="card-container">
+          <div class="card shadow-sm" style="width: 20rem;">
+            <img [src]="selectedSerie.poster"
+                 class="card-img-top"
+                 [alt]="selectedSerie.name">
+            <div class="card-body">
+              <h5 class="card-title">{{ selectedSerie.name }}</h5>
+              <p class="card-text">{{ selectedSerie.description }}</p>
+              <a [href]="selectedSerie.webpage"
+                 target="_blank"
+                 class="text-info text-decoration-none">
+                {{ selectedSerie.webpage }}
+              </a>
+            </div>
+          </div>
+        </div>
+      }
+    </div>
+  </div>
+</div>
